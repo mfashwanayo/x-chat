@@ -1,0 +1,6 @@
+{
+  "name": "X Chat",
+  "description": "A dark, high-fidelity microblogging feed and chat platform inspired by X.com, complete with interactive posts, hashtags, trending sidebar, group notifications, and private messages with simulated tech personalities and a witty Grok AI assistant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
