@@ -11,10 +11,10 @@ let aiClient: GoogleGenAI | null = null;
 
 function getGeminiClient() {
   if (!aiClient) {
-    const apiKey = process.env.GEMINI_API_KEY;
+    const apiKey = process.env.GEMINI_API_KEY?.trim();
     if (!apiKey) {
-      // Lazy initialization allows startup even without credentials
-      throw new Error("GEMINI_API_KEY environment variable is required. Configure it in the Secrets panel.");
+      // Lazy initialization allows the server to start before the secret is configured.
+      throw new Error("GEMINI_API_KEY is missing. Set it in the server environment or local .env file.");
     }
     aiClient = new GoogleGenAI({
       apiKey,
