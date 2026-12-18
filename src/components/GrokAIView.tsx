@@ -111,7 +111,7 @@ export default function GrokAIView({
       const errorMsg: GrokMessage = {
         id: "gmsg_" + (Date.now() + 1),
         role: "assistant",
-        content: `🚨 **Static on line:** ${err.message || "Unable to reach Grok core. Ensure GEMINI_API_KEY is configured in Secrets Panel."}`,
+        content: `🚨 **Static on line:** ${err.message || "Unable to reach the AI service. Check the server configuration and try again."}`,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       };
       setGrokChatHistory(prev => [...prev, errorMsg]);
