@@ -6,7 +6,7 @@ import { createServer as createViteServer } from "vite";
 
 dotenv.config();
 
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 let aiClient: GoogleGenAI | null = null;
 
 function getGeminiClient() {
@@ -31,6 +31,8 @@ function getGeminiClient() {
 async function startServer() {
   const app = express();
   app.use(express.json({ limit: "15mb" }));
+
+  app.get("/health", (_req, res) => res.status(200).json({ status: "ok" }));
 
   // API Route: Grok Assistant Chat
   app.post("/api/chat/grok", async (req, res) => {
